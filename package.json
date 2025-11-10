@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/node": "^18.16.1",
+    "@types/node": "^20.19.0",
     "@types/react": "^18.2.0",
     "@vitejs/plugin-react-swc": "^3.3.0",
     "baseui": "^12.2.0",

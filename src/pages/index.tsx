@@ -1,17 +1,22 @@
 import * as React from 'react';
-import {Button} from 'baseui/button';
-import {useStyletron} from 'baseui';
-
-export const sum = (a: number, b: number) => a + b;
+import Header from '../component/header'
+import MenuCard, { CardContainer } from '../component/card';
 
 const Index: React.FC = () => {
-  const [css, theme] = useStyletron();
-  return (
-    <div>
-      <Button onClick={() => console.log('hey')}>Hello</Button>
-      <p className={css({color: theme.colors.accent600})}>Styled by hook</p>
-    </div>
-  );
+    return (
+        <div id='root'>
+            <Header />
+            <CardContainer>
+                <MenuCard />
+                <MenuCard />
+                <MenuCard />
+                <MenuCard />
+                <MenuCard />
+                <MenuCard />
+                <MenuCard />
+            </CardContainer>
+        </div>
+    );
 };
 
 export default Index;
