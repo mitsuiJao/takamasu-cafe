@@ -1,20 +1,12 @@
 import * as React from 'react';
 import Header from '../component/header'
-import MenuCard, { CardContainer } from '../component/card';
+import OrderMenu from '../component/ordermenu'
 
 const Index: React.FC = () => {
     return (
         <div id='root'>
             <Header />
-            <CardContainer>
-                <MenuCard />
-                <MenuCard />
-                <MenuCard />
-                <MenuCard />
-                <MenuCard />
-                <MenuCard />
-                <MenuCard />
-            </CardContainer>
+            <OrderMenu />
         </div>
     );
 };

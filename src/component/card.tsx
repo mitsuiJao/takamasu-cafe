@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Card } from "baseui/card";
 import { Button } from "baseui/button";
-import { styled } from "baseui";
+import { styled, useStyletron } from "baseui";
 
 export const CardContainer = styled("div", {
     display: "flex",
@@ -12,17 +12,23 @@ export const CardContainer = styled("div", {
     gap: "16px"
 });
 
-export default () => {
+export default ({ product, onCardClick }) => {
+    const [css, theme] = useStyletron();
+
     return (
         <Card 
-            title="ホットコーヒー"
-            headerImage={"/img/image.png"}
+            title={product.name}
+            headerImage={product.image}
             overrides={{ 
                 Root: {
                     style: ({ $theme }) => ({
                         width: "calc(50% - 8px)",
                         boxSizing: "border-box",
-                    })
+                        cursor: "pointer",
+                    }),
+                    props: {
+                        onclick: onCardClick,
+                    }
                 },
                 Title: {
                     style: ({ $theme }) => ({
@@ -37,10 +43,15 @@ export default () => {
                         ...$theme.typography.ParagraphLarge,
                         fontWeight: 700,
                     })
+                },
+                HeaderImage: {
+                    style: ({ $theme }) => ({
+                        
+                    })
                 }
             }}
         >
-            100yen
+            {product.value} yen
         </Card>
     );
 }
