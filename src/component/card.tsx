@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Card } from "baseui/card";
-import { Button } from "baseui/button";
 import { styled, useStyletron } from "baseui";
 
 export const CardContainer = styled("div", {
@@ -16,10 +15,10 @@ export default ({ product, onCardClick }) => {
     const [css, theme] = useStyletron();
 
     return (
-        <Card 
+        <Card
             title={product.name}
             headerImage={product.image}
-            overrides={{ 
+            overrides={{
                 Root: {
                     style: ({ $theme }) => ({
                         width: "calc(50% - 8px)",
@@ -27,7 +26,7 @@ export default ({ product, onCardClick }) => {
                         cursor: "pointer",
                     }),
                     props: {
-                        onclick: onCardClick,
+                        onClick: onCardClick,
                     }
                 },
                 Title: {
@@ -46,7 +45,7 @@ export default ({ product, onCardClick }) => {
                 },
                 HeaderImage: {
                     style: ({ $theme }) => ({
-                        
+
                     })
                 }
             }}

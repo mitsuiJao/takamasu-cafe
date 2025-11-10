@@ -5,7 +5,7 @@ import Products from '../data/products.json'
 
 export default () => {
     const [isModalOpen, setIsModalOpen] = React.useState(false);
-    const [selectedProcunt, setSelectedProduct] = React.useState(false);
+    const [selectedProduct, setSelectedProduct] = React.useState(null);
 
     const handleCardClick = (productData) => {
         setSelectedProduct(productData);
@@ -13,14 +13,21 @@ export default () => {
     }
 
     return (
-        <CardContainer>
-            {Products.item.map(product => (
-                <MenuCard
-                    key={product.id}
-                    product={product}
-                    onCardClick={() => handleCardClick(product)}
-                />
-            ))}
-        </CardContainer>
+        <div>
+            <CardContainer>
+                {Products.item.map(product => (
+                    <MenuCard
+                        key={product.id}
+                        product={product}
+                        onCardClick={() => handleCardClick(product)}
+                    />
+                ))}
+            </CardContainer>
+            <OrderModal 
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                product={selectedProduct}
+            />
+        </div>
     )
 }

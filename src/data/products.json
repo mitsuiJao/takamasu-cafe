@@ -4,14 +4,14 @@
             "id": 1,
             "name": "ホットコーヒー",
             "value": 300,
-            "discription": "熱いだけ",
+            "description": "熱いだけ",
             "image": "/img/coffee.png"
         },
         {
             "id": 2,
             "name": "donut",
             "value": 350,
-            "discription": "ぱさぱさする",
+            "description": "ぱさぱさする",
             "image": "/img/donut.png"
         }
     ]

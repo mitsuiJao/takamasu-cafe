@@ -8,16 +8,14 @@ import {
     ModalButton,
 } from "baseui/modal";
 
-export default function OrderModal() {
-    const [isOpen, setIsOpen] = React.useState(false);
-    function close() {
-        setIsOpen(false);
-    }
+export default ({ product, isOpen, onClose}) => {
+    const productName = product?.name || '商品名なし';
+    const productDescription = product?.description || '説明がありません。';
+
     return (
-        <React.Fragment>
-            <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
+        <>
             <Modal
-                onClose={close}
+                onClose={onClose}
                 isOpen={isOpen}
                 overrides={{
                     Dialog: {
@@ -30,18 +28,17 @@ export default function OrderModal() {
                     },
                 }}
             >
-                <ModalHeader>Hello world</ModalHeader>
+                <ModalHeader>{productName}</ModalHeader>
                 <ModalBody style={{ flex: "1 1 0" }}>
-                    Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare
-                    faucibus ex, non facilisis nisl. Maecenas aliquet mauris ut tempus.
+                    {productDescription}
                 </ModalBody>
                 <ModalFooter>
-                    <ModalButton kind="tertiary" onClick={close}>
+                    <ModalButton kind="tertiary">
                         Cancel
                     </ModalButton>
-                    <ModalButton onClick={close}>Okay</ModalButton>
+                    <ModalButton >Okay</ModalButton>
                 </ModalFooter>
             </Modal>
-        </React.Fragment>
+        </>
     );
 }
